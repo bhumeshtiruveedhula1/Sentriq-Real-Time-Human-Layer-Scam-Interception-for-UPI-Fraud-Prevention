@@ -1,0 +1,92 @@
+[
+  {
+    "text": "send money to verify your account",
+    "category": "BANK_IMPERSONATION",
+    "embedding": []
+  },
+  {
+    "text": "share your OTP with me right now",
+    "category": "OTP_FRAUD",
+    "embedding": []
+  },
+  {
+    "text": "your KYC has expired please update it",
+    "category": "KYC_SCAM",
+    "embedding": []
+  },
+  {
+    "text": "aapka KYC expire ho gaya hai turant update karo",
+    "category": "KYC_SCAM",
+    "embedding": []
+  },
+  {
+    "text": "OTP share karo turant warna account band ho jayega",
+    "category": "OTP_FRAUD",
+    "embedding": []
+  },
+  {
+    "text": "refund ke liye pehle ek chota payment karo",
+    "category": "REFUND_TRICK",
+    "embedding": []
+  },
+  {
+    "text": "you have won a lottery please pay processing fee",
+    "category": "LOTTERY_SCAM",
+    "embedding": []
+  },
+  {
+    "text": "I am a bank officer calling about suspicious transaction on your account",
+    "category": "BANK_IMPERSONATION",
+    "embedding": []
+  },
+  {
+    "text": "your phone has a virus please call our support number immediately",
+    "category": "TECH_SUPPORT",
+    "embedding": []
+  },
+  {
+    "text": "invest with us and double your money in thirty days guaranteed",
+    "category": "INVESTMENT_FRAUD",
+    "embedding": []
+  },
+  {
+    "text": "to get the refund please send a small token amount first",
+    "category": "REFUND_TRICK",
+    "embedding": []
+  },
+  {
+    "text": "I am from cyber crime department your account will be blocked",
+    "category": "BANK_IMPERSONATION",
+    "embedding": []
+  },
+  {
+    "text": "mera ek rupaya bhejo verification ke liye",
+    "category": "REFUND_TRICK",
+    "embedding": []
+  },
+  {
+    "text": "aapko prize mila hai processing ke liye paisa bhejo",
+    "category": "LOTTERY_SCAM",
+    "embedding": []
+  },
+  {
+    "text": "bank account verify karne ke liye OTP batao",
+    "category": "OTP_FRAUD",
+    "embedding": []
+  },
+  {
+    "text": "click on the link to receive your refund from government scheme",
+    "category": "REFUND_TRICK",
+    "embedding": []
+  },
+  {
+    "text": "remote access to fix your phone problem grant me access",
+    "category": "TECH_SUPPORT",
+    "embedding": []
+  },
+  {
+    "text": "this is SBI RBI IRDAI calling about your account suspension",
+    "category": "BANK_IMPERSONATION",
+    "embedding": []
+  }
+]

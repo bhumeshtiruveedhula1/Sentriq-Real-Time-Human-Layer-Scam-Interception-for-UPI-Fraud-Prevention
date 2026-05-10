@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UPI Scam Shield</string>
+    <string name="accessibility_service_label">UPI Scam Shield Monitor</string>
+    <string name="accessibility_service_description">Monitors UPI payment interactions to detect and prevent social engineering scams</string>
+</resources>

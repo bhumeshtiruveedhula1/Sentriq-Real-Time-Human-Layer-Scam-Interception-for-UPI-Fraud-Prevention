@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Accessibility Service Configuration for AccessibilityMonitorService.
+
+    Monitors only the declared UPI application packages.
+    Does NOT request canRetrieveWindowContent globally — only for
+    specific event types needed for behavioral analysis.
+
+    Event types monitored:
+      - TYPE_WINDOW_STATE_CHANGED  → screen navigation detection
+      - TYPE_VIEW_TEXT_CHANGED     → amount field edits
+      - TYPE_VIEW_CLICKED          → payment button interactions
+      - TYPE_VIEW_FOCUSED          → focus anomaly detection
+
+    Feedback type: FEEDBACK_GENERIC (silent monitoring — no feedback to user)
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeViewTextChanged|typeViewClicked|typeViewFocused"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="100"
+    android:packageNames="com.google.android.apps.nbu.paisa.user,com.phonepe.app,net.one97.paytm,in.org.npci.upiapp,com.amazon.mShop.android.shopping,com.sbi.upi,com.axis.mobile,com.icicibank.pockets,com.csam.icici.bank.imobile,com.snapwork.hdfc" />

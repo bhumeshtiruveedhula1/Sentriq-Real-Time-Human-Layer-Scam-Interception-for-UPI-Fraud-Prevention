@@ -1,0 +1,36 @@
+# Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Kotlin
+.kotlin/
+
+# Generated
+captures/
+.externalNativeBuild/
+.cxx/
+
+# APKs
+*.apk
+*.aab
+
+# Models (optional later)
+*.onnx
+*.tflite
+
+# Vosk models
+vosk-model*/
+
+# Python cache
+__pycache__/
+*.pyc

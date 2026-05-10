@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Phase 1 AndroidManifest.xml
+    ════════════════════════════
+    Permissions declared: MINIMAL for phase 1.
+    - RECORD_AUDIO: Required for Vosk microphone capture (dangerous — runtime request)
+
+    Intentionally NOT declared:
+    - INTERNET: Enforces on-device guarantee at the OS level
+    - SYSTEM_ALERT_WINDOW: Not needed in Phase 1 (overlay is in-app, not system)
+    - READ_PHONE_STATE: Not needed in Phase 1 (no call detection yet)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:name=".ScamShieldApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="UPI Scam Shield"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.UpiScamShield">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

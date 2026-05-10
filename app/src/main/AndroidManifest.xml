@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PERMISSIONS — All on-device. NO INTERNET permission declared.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Audio capture for ASR pipeline -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Phone state for call detection -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Overlay: SYSTEM_ALERT_WINDOW is a special permission requiring
+         explicit Settings > Special app access grant. NOT a dangerous permission. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Required for all foreground services (Android 9+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Android 14+: declare foreground service types -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- App usage stats for foreground detection -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Vibration for attention cues in overlay -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Wake lock: ensure detection survives brief screen-off -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NOTE: NO android.permission.INTERNET declared.
+         This is an intentional security constraint guaranteeing all
+         processing remains on-device.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <application
+        android:name=".UpiScamShieldApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.UpiScamShield"
+        tools:targetApi="34">
+
+        <!-- ─── Main Activity ─────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ─── Foreground App Detection Service ─────────────────── -->
+        <service
+            android:name=".services.context.ForegroundAppService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!-- ─── Audio Capture Service ─────────────────────────────── -->
+        <service
+            android:name=".services.audio.AudioCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="microphone"
+            android:stopWithTask="false" />
+
+        <!-- ─── Accessibility Service ─────────────────────────────── -->
+        <service
+            android:name=".services.accessibility.AccessibilityMonitorService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+    </application>
+
+</manifest>
